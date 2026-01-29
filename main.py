@@ -3,9 +3,9 @@ from flask import Flask, redirect, render_template, request, url_for
 app = Flask(__name__)
 
 
-@app.route('/signup')
+@app.route('/signup', methods=['GET', 'POST'])
 def signup():
-    if request.form == "POST":
+    if request.method == 'POST':
         username = request.form['username']
         email = request.form['email']
         password = request.form['password']
@@ -13,6 +13,8 @@ def signup():
 
         if not username or not email or not password or not confirm_password:
             print("Missing value!")
+        return redirect(url_for('home'))
+    return render_template("signup.html")
 
 @app.route('/')
 def home():
